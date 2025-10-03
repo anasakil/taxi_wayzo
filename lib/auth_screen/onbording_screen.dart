@@ -3,11 +3,11 @@
 // ignore_for_file: unused_import, must_be_immutable, use_super_parameters,
 // ignore_for_file: use_key_in_widget_constructors, prefer_interpolation_to_compose_strings, unnecessary_string_interpolations, await_only_futures, prefer_const_constructors, avoid_unnecessary_containers, file_names, void_checks, deprecated_member_use
 
-
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:intl_phone_field/countries.dart' as cdata;
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:lottie/lottie.dart';
 import 'package:otp_text_field/otp_field.dart';
@@ -27,9 +27,8 @@ import '../common_code/common_button.dart';
 import 'onmobile2_screen.dart';
 import 'onmobile3_screen.dart';
 
-
 TextEditingController signupmobilecontroller = TextEditingController();
-String ccode ="";
+String ccode = "";
 String smscode = '';
 
 class OnbordingScreen extends StatefulWidget {
@@ -59,7 +58,6 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
     super.initState();
   }
 
-
   int _currentPage = 0;
 
   List<Slide> _slides = [];
@@ -80,7 +78,7 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
         padding: const EdgeInsets.all(10),
         // color: Colors.red,
         // child: Image(image: AssetImage(slide.image),fit: BoxFit.cover,height: 250,),
-        child: Lottie.asset(slide.image,fit: BoxFit.cover,height: 250),
+        child: Lottie.asset(slide.image, fit: BoxFit.cover, height: 250),
       ),
     );
   }
@@ -92,7 +90,8 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
 
   //! building page indicator
   Widget _buildPageIndicator() {
-    Row row = const Row(mainAxisAlignment: MainAxisAlignment.center, children: []);
+    Row row =
+        const Row(mainAxisAlignment: MainAxisAlignment.center, children: []);
     for (int i = 0; i < _slides.length; i++) {
       row.children.add(_buildPageIndicatorItem(i));
       if (i != _slides.length - 1)
@@ -109,14 +108,15 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
       height: index == _currentPage ? 6 : 8,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
-          color:
-          index == _currentPage ? Colors.grey : Colors.grey.withOpacity(0.5)),
+          color: index == _currentPage
+              ? Colors.grey
+              : Colors.grey.withOpacity(0.5)),
     );
   }
 
   sliderText() {
     return Padding(
-      padding: const EdgeInsets.only(left: 30,right: 30),
+      padding: const EdgeInsets.only(left: 30, right: 30),
       child: Column(
         children: [
           const SizedBox(height: 20),
@@ -124,19 +124,18 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
             width: Get.width,
             child: Text(
               _currentPage == 0
-              // ? "Empower Change, One Donation at a Time".tr
-                  ? "Welcome to Your ZippyGo Ride!".tr
+                  // ? "Empower Change, One Donation at a Time".tr
+                  ? "Welcome to Your Wayzo Ride!".tr
                   : _currentPage == 1
-                  ? "Your Journey, Just a Tap Away".tr
-                  : _currentPage == 2
-                  ? "Wherever You Go, We’re Here".tr
-                  : "",
+                      ? "Your Journey, Just a Tap Away".tr
+                      : _currentPage == 2
+                          ? "Wherever You Go, We’re Here".tr
+                          : "",
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 22,
                   color: notifier.textColor,
-                  fontFamily: 'SofiaProBold'
-              ), //heding Text
+                  fontFamily: 'SofiaProBold'), //heding Text
             ),
           ),
           const SizedBox(height: 10),
@@ -144,15 +143,18 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
             width: Get.width * 0.90,
             child: Text(
               _currentPage == 0
-                  ? "Book a ride in just a few taps and reach your destination comfortably".tr
-                  .tr
+                  ? "Book a ride in just a few taps and reach your destination comfortably"
+                      .tr
+                      .tr
                   : _currentPage == 1
-                  ? "Experience fast, reliable, and safe rides with ease.".tr
-                  .tr
-                  : _currentPage == 2
-                  ? "Find a ride quickly and enjoy your journey hassle-free".tr
-                  .tr
-                  : "",
+                      ? "Experience fast, reliable, and safe rides with ease."
+                          .tr
+                          .tr
+                      : _currentPage == 2
+                          ? "Find a ride quickly and enjoy your journey hassle-free"
+                              .tr
+                              .tr
+                          : "",
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -165,9 +167,6 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
       ),
     );
   }
-
-
-
 
   SmstypeApiController smstypeApiController = Get.put(SmstypeApiController());
   MobilCheckController mobilCheckController = Get.put(MobilCheckController());
@@ -182,10 +181,8 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
   TextEditingController conformpasswordController = TextEditingController();
   OtpFieldController otpController = OtpFieldController();
 
-  String ccodeforgot ="";
+  String ccodeforgot = "";
   String? otpvarableforgot;
-
-
 
   bool login = false;
   LocationPermission? permission;
@@ -293,7 +290,9 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
                     width: Get.width,
                     decoration: BoxDecoration(
                       color: notifier.containergreaycolore,
-                      borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
+                      borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(15),
+                          topLeft: Radius.circular(15)),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -301,13 +300,16 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // const Text("Enter your Mobile Number",style: TextStyle(color: Colors.black),),
-                          SizedBox(height: 15,),
+                          SizedBox(
+                            height: 15,
+                          ),
                           IntlPhoneField(
                             controller: signupmobilecontroller,
                             decoration: InputDecoration(
                               counterText: "",
                               enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey.withOpacity(0.4)),
+                                borderSide: BorderSide(
+                                    color: Colors.grey.withOpacity(0.4)),
                                 borderRadius: BorderRadius.circular(15),
                               ),
                               labelText: 'Phone Number'.tr,
@@ -316,7 +318,9 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
                                 fontSize: 14,
                               ),
                               border: OutlineInputBorder(
-                                borderSide: const BorderSide(color: Colors.grey,),
+                                borderSide: const BorderSide(
+                                  color: Colors.grey,
+                                ),
                                 borderRadius: BorderRadius.circular(15),
                               ),
                               focusedBorder: OutlineInputBorder(
@@ -328,8 +332,12 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
                             flagsButtonPadding: EdgeInsets.zero,
                             showCountryFlag: false,
                             showDropdownIcon: false,
-                            initialCountryCode: 'IN',
-                            dropdownTextStyle: TextStyle(color: notifier.textColor,fontSize: 15),
+                            initialCountryCode: 'MA',
+                            countries: cdata.countries
+                                .where((c) => c.code == 'MA')
+                                .toList(),
+                            dropdownTextStyle: TextStyle(
+                                color: notifier.textColor, fontSize: 15),
                             onCountryChanged: (value) {
                               setState(() {
                                 // langth = value.maxLength;
@@ -342,534 +350,885 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
                               });
                             },
                           ),
-                          const SizedBox(height: 15,),
-                          login == true ?  Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // const Text("Enter Password",style: TextStyle(color: Colors.black),),
-                              // const SizedBox(height: 10,),
-                              TextFormField(
-                                obscureText: true,
-                                controller: loginpassword,
-                                style: TextStyle(color: notifier.textColor),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter some text';
-                                  }
-                                  return null;
-                                },
-                                decoration: InputDecoration(
-                                  contentPadding: const EdgeInsets.symmetric(vertical: 15,horizontal: 15),
-                                  border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10)),borderSide: BorderSide(color: Colors.red)),
-                                  enabledBorder:  OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(10)),borderSide: BorderSide(color: Colors.grey.withOpacity(0.4))),
-                                  labelText: "Password".tr,
-                                  labelStyle: const TextStyle(color: Colors.grey,fontSize: 14),
-                                  focusedBorder:  OutlineInputBorder(borderRadius:  const BorderRadius.all(Radius.circular(10)),borderSide: BorderSide(color: theamcolore)),
-                                ),
-                              ),
-                              // CommonTextfiled200(txt: "Password", context: context,controller: loginpassword),
-                              const SizedBox(height: 15,),
-                            ],
-                          ) : SizedBox(),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          login == true
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // const Text("Enter Password",style: TextStyle(color: Colors.black),),
+                                    // const SizedBox(height: 10,),
+                                    TextFormField(
+                                      obscureText: true,
+                                      controller: loginpassword,
+                                      style:
+                                          TextStyle(color: notifier.textColor),
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter some text';
+                                        }
+                                        return null;
+                                      },
+                                      decoration: InputDecoration(
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                                vertical: 15, horizontal: 15),
+                                        border: const OutlineInputBorder(
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(10)),
+                                            borderSide:
+                                                BorderSide(color: Colors.red)),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(10)),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey
+                                                    .withOpacity(0.4))),
+                                        labelText: "Password".tr,
+                                        labelStyle: const TextStyle(
+                                            color: Colors.grey, fontSize: 14),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(10)),
+                                            borderSide:
+                                                BorderSide(color: theamcolore)),
+                                      ),
+                                    ),
+                                    // CommonTextfiled200(txt: "Password", context: context,controller: loginpassword),
+                                    const SizedBox(
+                                      height: 15,
+                                    ),
+                                  ],
+                                )
+                              : SizedBox(),
                           Row(
                             children: [
-                              Text("By clicking Continue.you agree tp our ".tr,style: TextStyle(color: notifier.textColor),),
-                              Text("T&Cs".tr,style: TextStyle(color: theamcolore, decoration: TextDecoration.underline,)),
+                              Text(
+                                "By clicking Continue.you agree tp our ".tr,
+                                style: TextStyle(color: notifier.textColor),
+                              ),
+                              Text("T&Cs".tr,
+                                  style: TextStyle(
+                                    color: theamcolore,
+                                    decoration: TextDecoration.underline,
+                                  )),
                             ],
                           ),
-                          const SizedBox(height: 15,),
-                          CommonButton(containcolore: theamcolore, onPressed1: () {
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          CommonButton(
+                              containcolore: theamcolore,
+                              onPressed1: () {
+                                // Navigator.push(context, MaterialPageRoute(builder: (context) => const Onmobile2Screen()));
 
-                            // Navigator.push(context, MaterialPageRoute(builder: (context) => const Onmobile2Screen()));
-
-                            if(signupmobilecontroller.text.isEmpty){
-                              // Fluttertoast.showToast(msg: "All fields are required.".tr);
-                              snackbar(context: context, text: "All fields are required");
-                            }
-                            else{
-
-                              setState(() {
-                                login = false;
-                              });
-                              mobilCheckController.MobileCheckApi(phone: signupmobilecontroller.text, ccode: ccode,context: context).then((value) {
-                                print("//////////:---   ${value}");
-
-                                if(value['Result'] == true) {
-                                  if (smstypeApiController.smaApiModel!.message == "MSG91") {
-
-                                    masgapiController.msgApi(mobilenumber: ccode + signupmobilecontroller.text, context: context).then((value) {
-                                      Navigator.push(context, MaterialPageRoute(builder: (context) => Onmobile2Screen(otpvariable: int.parse("${masgapiController.msgApiModel!.otp}"),)));
-                                    },);
-
-                                  }
-                                  else if (smstypeApiController.smaApiModel!.message == "Twilio") {
-                                    print("******* Twilio *******");
-
-                                    twilioapiController.twilioApi(mobilenumber: ccode + signupmobilecontroller.text, context: context).then((value) {
-                                      Navigator.push(context, MaterialPageRoute(builder: (context) => Onmobile2Screen(otpvariable: int.parse("${twilioapiController.twilioApiModel!.otp}"),)));
-                                    },);
-
-                                  }else if (smstypeApiController.smaApiModel!.message == "No Auth") {
-
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => const Onmobile3Screen(),));
-
-                                  }
-                                  else {
-                                    Fluttertoast.showToast(msg: "No Service".tr);
-                                  }
-
-                                }
-                                else{
-
+                                if (signupmobilecontroller.text.isEmpty) {
+                                  // Fluttertoast.showToast(msg: "All fields are required.".tr);
+                                  snackbar(
+                                      context: context,
+                                      text: "All fields are required");
+                                } else {
                                   setState(() {
-                                    login = true;
+                                    login = false;
                                   });
+                                  mobilCheckController.MobileCheckApi(
+                                          phone: signupmobilecontroller.text,
+                                          ccode: ccode,
+                                          context: context)
+                                      .then(
+                                    (value) {
+                                      print("//////////:---   ${value}");
 
-                                  if(signupmobilecontroller.text.isNotEmpty && loginpassword.text.isNotEmpty){
-                                    islogincontroller = true;
-                                    loginController.loginApi(context: context, phone: signupmobilecontroller.text, password: loginpassword.text, ccode: ccode).then((value) {
+                                      if (value['Result'] == true) {
+                                        if (smstypeApiController
+                                                .smaApiModel!.message ==
+                                            "MSG91") {
+                                          masgapiController
+                                              .msgApi(
+                                                  mobilenumber: ccode +
+                                                      signupmobilecontroller
+                                                          .text,
+                                                  context: context)
+                                              .then(
+                                            (value) {
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          Onmobile2Screen(
+                                                            otpvariable: int.parse(
+                                                                "${masgapiController.msgApiModel!.otp}"),
+                                                          )));
+                                            },
+                                          );
+                                        } else if (smstypeApiController
+                                                .smaApiModel!.message ==
+                                            "Twilio") {
+                                          print("******* Twilio *******");
 
-                                      if(value["Result"] == true){
-                                        islogincontroller = false;
-                                      }else{
+                                          twilioapiController
+                                              .twilioApi(
+                                                  mobilenumber: ccode +
+                                                      signupmobilecontroller
+                                                          .text,
+                                                  context: context)
+                                              .then(
+                                            (value) {
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          Onmobile2Screen(
+                                                            otpvariable: int.parse(
+                                                                "${twilioapiController.twilioApiModel!.otp}"),
+                                                          )));
+                                            },
+                                          );
+                                        } else if (smstypeApiController
+                                                .smaApiModel!.message ==
+                                            "No Auth") {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    const Onmobile3Screen(),
+                                              ));
+                                        } else {
+                                          Fluttertoast.showToast(
+                                              msg: "No Service".tr);
+                                        }
+                                      } else {
+                                        setState(() {
+                                          login = true;
+                                        });
 
+                                        if (signupmobilecontroller
+                                                .text.isNotEmpty &&
+                                            loginpassword.text.isNotEmpty) {
+                                          islogincontroller = true;
+                                          loginController
+                                              .loginApi(
+                                                  context: context,
+                                                  phone: signupmobilecontroller
+                                                      .text,
+                                                  password: loginpassword.text,
+                                                  ccode: ccode)
+                                              .then(
+                                            (value) {
+                                              if (value["Result"] == true) {
+                                                islogincontroller = false;
+                                              } else {}
+                                            },
+                                          );
+                                        } else {
+                                          if (loginpassword.text.isEmpty) {
+                                            // Fluttertoast.showToast(msg: "Enter Password".tr);
+                                            snackbar(
+                                                context: context,
+                                                text: "Enter Password");
+                                          } else {
+                                            // Fluttertoast.showToast(msg: "All fields are required.".tr);
+                                            snackbar(
+                                                context: context,
+                                                text:
+                                                    "All fields are required.");
+                                          }
+                                        }
+
+                                        // print("not done condition");
+                                        // Fluttertoast.showToast(msg: "${value['message']}".tr);
                                       }
-
-
-                                    },);
-                                  }else{
-
-                                    if(loginpassword.text.isEmpty){
-                                      // Fluttertoast.showToast(msg: "Enter Password".tr);
-                                      snackbar(context: context, text: "Enter Password");
-                                    }else{
-                                      // Fluttertoast.showToast(msg: "All fields are required.".tr);
-                                      snackbar(context: context, text: "All fields are required.");
-                                    }
-
-                                  }
-
-                                  // print("not done condition");
-                                  // Fluttertoast.showToast(msg: "${value['message']}".tr);
+                                    },
+                                  );
                                 }
-
-                              },);
-
-                            }
-
-                          },context: context,txt1: "Continue".tr),
-                          SizedBox(height: 15,),
+                              },
+                              context: context,
+                              txt1: "Continue".tr),
+                          SizedBox(
+                            height: 15,
+                          ),
                           Row(
                             children: [
                               const Spacer(),
                               InkWell(
                                   onTap: () {
-
-                                    Get.bottomSheet(
-                                        Container(
-                                          height: 220,
-                                          decoration:  BoxDecoration(
-                                              color: notifier.containercolore,
-                                              borderRadius: const BorderRadius.only(topLeft: Radius.circular(10),topRight: Radius.circular(10))
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(left: 15,right: 15),
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                const SizedBox(height: 20,),
-                                                Text("Forget Password ?".tr,style: TextStyle(color: notifier.textColor,fontSize: 16,fontWeight: FontWeight.bold)),
-                                                const SizedBox(height: 10,),
-                                                IntlPhoneField(
-                                                  controller: forgotmobile,
-                                                  decoration:  InputDecoration(
-                                                    counterText: "",
-                                                    enabledBorder: OutlineInputBorder(
-                                                      borderSide: BorderSide(color: Colors.grey.withOpacity(0.4)),
-                                                      borderRadius: BorderRadius.circular(15),
-                                                    ),
-                                                    labelText: 'Phone Number'.tr,
-                                                    labelStyle: const TextStyle(
-                                                      color: Colors.grey,
-                                                      fontSize: 14,
-                                                    ),
-                                                    border: OutlineInputBorder(
-                                                      borderSide: const BorderSide(color: Colors.grey,),
-                                                      borderRadius: BorderRadius.circular(15),
-                                                    ),
-                                                    focusedBorder: OutlineInputBorder(
-                                                      borderSide:  BorderSide(color: theamcolore),
-                                                      borderRadius: BorderRadius.circular(15),
-                                                    ),
-
-                                                  ),
-                                                  style: TextStyle(color: notifier.textColor),
-                                                  flagsButtonPadding: EdgeInsets.zero,
-                                                  showCountryFlag: false,
-                                                  showDropdownIcon: false,
-                                                  initialCountryCode: 'IN',
-                                                  dropdownTextStyle: TextStyle(color: notifier.textColor,fontSize: 15),
-                                                  onCountryChanged: (value) {
-
-                                                  },
-                                                  onChanged: (number) {
-                                                    setState(() {
-                                                      ccodeforgot = number.countryCode;
-                                                    });
-                                                  },
+                                    Get.bottomSheet(Container(
+                                      height: 220,
+                                      decoration: BoxDecoration(
+                                          color: notifier.containercolore,
+                                          borderRadius: const BorderRadius.only(
+                                              topLeft: Radius.circular(10),
+                                              topRight: Radius.circular(10))),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            const SizedBox(
+                                              height: 20,
+                                            ),
+                                            Text("Forget Password ?".tr,
+                                                style: TextStyle(
+                                                    color: notifier.textColor,
+                                                    fontSize: 16,
+                                                    fontWeight:
+                                                        FontWeight.bold)),
+                                            const SizedBox(
+                                              height: 10,
+                                            ),
+                                            IntlPhoneField(
+                                              controller: forgotmobile,
+                                              decoration: InputDecoration(
+                                                counterText: "",
+                                                enabledBorder:
+                                                    OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Colors.grey
+                                                          .withOpacity(0.4)),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
                                                 ),
-                                                const SizedBox(height: 20,),
-                                                CommonButton(txt1: 'Continue'.tr,containcolore: theamcolore,context: context,onPressed1: () async{
+                                                labelText: 'Phone Number'.tr,
+                                                labelStyle: const TextStyle(
+                                                  color: Colors.grey,
+                                                  fontSize: 14,
+                                                ),
+                                                border: OutlineInputBorder(
+                                                  borderSide: const BorderSide(
+                                                    color: Colors.grey,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                ),
+                                                focusedBorder:
+                                                    OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: theamcolore),
+                                                  borderRadius:
+                                                      BorderRadius.circular(15),
+                                                ),
+                                              ),
+                                              style: TextStyle(
+                                                  color: notifier.textColor),
+                                              flagsButtonPadding:
+                                                  EdgeInsets.zero,
+                                              showCountryFlag: false,
+                                              showDropdownIcon: false,
+                                              initialCountryCode: 'IN',
+                                              dropdownTextStyle: TextStyle(
+                                                  color: notifier.textColor,
+                                                  fontSize: 15),
+                                              onCountryChanged: (value) {},
+                                              onChanged: (number) {
+                                                setState(() {
+                                                  ccodeforgot =
+                                                      number.countryCode;
+                                                });
+                                              },
+                                            ),
+                                            const SizedBox(
+                                              height: 20,
+                                            ),
+                                            CommonButton(
+                                                txt1: 'Continue'.tr,
+                                                containcolore: theamcolore,
+                                                context: context,
+                                                onPressed1: () async {
+                                                  if (forgotmobile
+                                                      .text.isEmpty) {
+                                                    Fluttertoast.showToast(
+                                                      msg:
+                                                          'Enter Mobile Number...!!!'
+                                                              .tr,
+                                                    );
+                                                  } else {
+                                                    mobilCheckController
+                                                            .MobileCheckApi(
+                                                                phone:
+                                                                    forgotmobile
+                                                                        .text,
+                                                                ccode:
+                                                                    ccodeforgot,
+                                                                context:
+                                                                    context)
+                                                        .then(
+                                                      (value) {
+                                                        print(
+                                                            "//////////:---   ${value}");
 
-                                                  if(forgotmobile.text.isEmpty){
-                                                    Fluttertoast.showToast(msg: 'Enter Mobile Number...!!!'.tr,);
-                                                  }else{
-
-
-
-
-                                                    mobilCheckController.MobileCheckApi(phone: forgotmobile.text, ccode: ccodeforgot,context: context).then((value) {
-                                                      print("//////////:---   ${value}");
-
-                                                      if(value['Result'] == false) {
-                                                        if (smstypeApiController.smaApiModel!.message == "MSG91") {
-
-                                                          masgapiController.msgApi(mobilenumber: ccodeforgot + forgotmobile.text, context: context).then((value) {
-                                                            Get.bottomSheet(
-                                                                Container(
+                                                        if (value['Result'] ==
+                                                            false) {
+                                                          if (smstypeApiController
+                                                                  .smaApiModel!
+                                                                  .message ==
+                                                              "MSG91") {
+                                                            masgapiController
+                                                                .msgApi(
+                                                                    mobilenumber:
+                                                                        ccodeforgot +
+                                                                            forgotmobile
+                                                                                .text,
+                                                                    context:
+                                                                        context)
+                                                                .then(
+                                                              (value) {
+                                                                Get.bottomSheet(
+                                                                    Container(
                                                                   height: 230,
-                                                                  decoration: BoxDecoration(
-                                                                    color: notifier.containercolore,
-                                                                    borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
+                                                                  decoration:
+                                                                      BoxDecoration(
+                                                                    color: notifier
+                                                                        .containercolore,
+                                                                    borderRadius: BorderRadius.only(
+                                                                        topRight:
+                                                                            Radius.circular(
+                                                                                15),
+                                                                        topLeft:
+                                                                            Radius.circular(15)),
                                                                   ),
-                                                                  child: Padding(
-                                                                    padding: const EdgeInsets.only(left: 15,right: 15),
-                                                                    child: Column(
-                                                                      mainAxisAlignment: MainAxisAlignment.start,
-                                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                                  child:
+                                                                      Padding(
+                                                                    padding: const EdgeInsets
+                                                                        .only(
+                                                                        left:
+                                                                            15,
+                                                                        right:
+                                                                            15),
+                                                                    child:
+                                                                        Column(
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .start,
+                                                                      crossAxisAlignment:
+                                                                          CrossAxisAlignment
+                                                                              .start,
                                                                       children: [
-                                                                        const SizedBox(height: 20,),
-                                                                        Text('Awesome'.tr,style: TextStyle(color: notifier.textColor,fontFamily: 'SofiaProBold',fontSize: 20),),
-                                                                        const SizedBox(height: 5,),
-                                                                        Text('We have sent the OTP to ${ccode}${forgotmobile.text}'.tr,style:  TextStyle(color: notifier.textColor,fontFamily: "SofiaProBold"),),
-                                                                        const SizedBox(height: 20,),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
+                                                                        Text(
+                                                                          'Awesome'
+                                                                              .tr,
+                                                                          style: TextStyle(
+                                                                              color: notifier.textColor,
+                                                                              fontFamily: 'SofiaProBold',
+                                                                              fontSize: 20),
+                                                                        ),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              5,
+                                                                        ),
+                                                                        Text(
+                                                                          'We have sent the OTP to ${ccode}${forgotmobile.text}'
+                                                                              .tr,
+                                                                          style: TextStyle(
+                                                                              color: notifier.textColor,
+                                                                              fontFamily: "SofiaProBold"),
+                                                                        ),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
                                                                         Center(
-                                                                          child: OTPTextField(
-                                                                            otpFieldStyle: OtpFieldStyle(
+                                                                          child:
+                                                                              OTPTextField(
+                                                                            otpFieldStyle:
+                                                                                OtpFieldStyle(
                                                                               enabledBorderColor: Colors.grey.withOpacity(0.4),
                                                                             ),
-                                                                            controller: otpController,
-                                                                            length: 6,
-                                                                            width: MediaQuery.of(context).size.width,
-                                                                            textFieldAlignment: MainAxisAlignment.spaceAround,
-                                                                            fieldWidth: 45,
-                                                                            fieldStyle: FieldStyle.box,
-                                                                            outlineBorderRadius: 5,
-                                                                            contentPadding: const EdgeInsets.all(15),
-                                                                            style:  TextStyle(fontSize: 17,color: notifier.textColor,fontFamily: "SofiaProBold"),
-                                                                            onChanged: (pin) {
+                                                                            controller:
+                                                                                otpController,
+                                                                            length:
+                                                                                6,
+                                                                            width:
+                                                                                MediaQuery.of(context).size.width,
+                                                                            textFieldAlignment:
+                                                                                MainAxisAlignment.spaceAround,
+                                                                            fieldWidth:
+                                                                                45,
+                                                                            fieldStyle:
+                                                                                FieldStyle.box,
+                                                                            outlineBorderRadius:
+                                                                                5,
+                                                                            contentPadding:
+                                                                                const EdgeInsets.all(15),
+                                                                            style: TextStyle(
+                                                                                fontSize: 17,
+                                                                                color: notifier.textColor,
+                                                                                fontFamily: "SofiaProBold"),
+                                                                            onChanged:
+                                                                                (pin) {
                                                                               setState(() {
                                                                                 otpvarableforgot = smscode;
                                                                               });
                                                                             },
-                                                                            onCompleted: (pin) {
+                                                                            onCompleted:
+                                                                                (pin) {
                                                                               setState(() {
                                                                                 smscode = pin;
                                                                               });
                                                                             },
                                                                           ),
                                                                         ),
-                                                                        const SizedBox(height: 20,),
-                                                                        CommonButton(txt1: 'VERIFY OTP'.tr,containcolore: theamcolore,context: context,onPressed1: () async{
-
-                                                                          if (masgapiController.msgApiModel!.otp == otpvarableforgot) {
-                                                                            Get.bottomSheet(Container(
-                                                                              height: 250,
-                                                                              decoration: const BoxDecoration(
-                                                                                color: Colors.white,
-                                                                                borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
-                                                                              ),
-                                                                              child: Padding(
-                                                                                padding: const EdgeInsets.only(left: 10,right: 10),
-                                                                                child: Column(
-                                                                                  mainAxisSize: MainAxisSize.min,
-                                                                                  children: <Widget>[
-                                                                                    const SizedBox(height: 15,),
-                                                                                    Text('Create A New Password'.tr,style: const TextStyle(fontSize: 18,fontFamily: "SofiaProBold",color: Colors.black)),
-                                                                                    const SizedBox(height: 15,),
-                                                                                    CommonTextfiled2(txt: 'New Password'.tr,controller: newpasswordController,context: context),
-                                                                                    const SizedBox(height: 15,),
-                                                                                    CommonTextfiled2(txt: 'Confirm Password'.tr,controller: conformpasswordController,context: context),
-                                                                                    const SizedBox(height: 15,),
-                                                                                    CommonButton(containcolore: theamcolore,txt1: 'Confirm'.tr,context: context,onPressed1: () {
-                                                                                      if(newpasswordController.text.compareTo(conformpasswordController.text) == 0){
-                                                                                        forgotController.forgotApi(context: context,phone: forgotmobile.text, password: conformpasswordController.text, ccode: ccodeforgot).then((value) {
-                                                                                          // print("++++++$value");
-                                                                                          // if(value["ResponseCode"] == "200"){
-                                                                                          //   Get.back();
-                                                                                          //   Fluttertoast.showToast(
-                                                                                          //     msg: value["message"],
-                                                                                          //   );
-                                                                                          // }else{
-                                                                                          //
-                                                                                          //   Fluttertoast.showToast(
-                                                                                          //     msg: value["message"],
-                                                                                          //   );
-                                                                                          //
-                                                                                          // }
-                                                                                        });
-                                                                                      }else{
-
-                                                                                        Fluttertoast.showToast(
-                                                                                          msg: "Please enter current password".tr,
-                                                                                        );
-                                                                                      }
-                                                                                    }),
-                                                                                  ],
-                                                                                ),
-                                                                              ),
-                                                                            ));
-                                                                          } else {
-                                                                            Fluttertoast.showToast(msg: "Incorrect OTP. Please try again.".tr);
-                                                                          }
-
-
-
-                                                                        }),
-                                                                        const SizedBox(height: 20,),
-
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
+                                                                        CommonButton(
+                                                                            txt1: 'VERIFY OTP'
+                                                                                .tr,
+                                                                            containcolore:
+                                                                                theamcolore,
+                                                                            context:
+                                                                                context,
+                                                                            onPressed1:
+                                                                                () async {
+                                                                              if (masgapiController.msgApiModel!.otp == otpvarableforgot) {
+                                                                                Get.bottomSheet(Container(
+                                                                                  height: 250,
+                                                                                  decoration: const BoxDecoration(
+                                                                                    color: Colors.white,
+                                                                                    borderRadius: BorderRadius.only(topRight: Radius.circular(15), topLeft: Radius.circular(15)),
+                                                                                  ),
+                                                                                  child: Padding(
+                                                                                    padding: const EdgeInsets.only(left: 10, right: 10),
+                                                                                    child: Column(
+                                                                                      mainAxisSize: MainAxisSize.min,
+                                                                                      children: <Widget>[
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        Text('Create A New Password'.tr, style: const TextStyle(fontSize: 18, fontFamily: "SofiaProBold", color: Colors.black)),
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        CommonTextfiled2(txt: 'New Password'.tr, controller: newpasswordController, context: context),
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        CommonTextfiled2(txt: 'Confirm Password'.tr, controller: conformpasswordController, context: context),
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        CommonButton(
+                                                                                            containcolore: theamcolore,
+                                                                                            txt1: 'Confirm'.tr,
+                                                                                            context: context,
+                                                                                            onPressed1: () {
+                                                                                              if (newpasswordController.text.compareTo(conformpasswordController.text) == 0) {
+                                                                                                forgotController.forgotApi(context: context, phone: forgotmobile.text, password: conformpasswordController.text, ccode: ccodeforgot).then((value) {
+                                                                                                  // print("++++++$value");
+                                                                                                  // if(value["ResponseCode"] == "200"){
+                                                                                                  //   Get.back();
+                                                                                                  //   Fluttertoast.showToast(
+                                                                                                  //     msg: value["message"],
+                                                                                                  //   );
+                                                                                                  // }else{
+                                                                                                  //
+                                                                                                  //   Fluttertoast.showToast(
+                                                                                                  //     msg: value["message"],
+                                                                                                  //   );
+                                                                                                  //
+                                                                                                  // }
+                                                                                                });
+                                                                                              } else {
+                                                                                                Fluttertoast.showToast(
+                                                                                                  msg: "Please enter current password".tr,
+                                                                                                );
+                                                                                              }
+                                                                                            }),
+                                                                                      ],
+                                                                                    ),
+                                                                                  ),
+                                                                                ));
+                                                                              } else {
+                                                                                Fluttertoast.showToast(msg: "Incorrect OTP. Please try again.".tr);
+                                                                              }
+                                                                            }),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
                                                                       ],
                                                                     ),
                                                                   ),
-                                                                )
+                                                                ));
+                                                              },
                                                             );
-                                                          },);
+                                                          } else if (smstypeApiController
+                                                                  .smaApiModel!
+                                                                  .message ==
+                                                              "Twilio") {
+                                                            print(
+                                                                "******* Twilio *******");
 
-                                                        }
-                                                        else if (smstypeApiController.smaApiModel!.message == "Twilio") {
-                                                          print("******* Twilio *******");
-
-                                                          twilioapiController.twilioApi(mobilenumber: ccodeforgot + forgotmobile.text, context: context).then((value) {
-                                                            Get.bottomSheet(
-                                                                Container(
+                                                            twilioapiController
+                                                                .twilioApi(
+                                                                    mobilenumber:
+                                                                        ccodeforgot +
+                                                                            forgotmobile
+                                                                                .text,
+                                                                    context:
+                                                                        context)
+                                                                .then(
+                                                              (value) {
+                                                                Get.bottomSheet(
+                                                                    Container(
                                                                   height: 230,
                                                                   decoration: BoxDecoration(
-                                                                      color: notifier.containercolore,
-                                                                      borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15))
-                                                                  ),
-                                                                  child: Padding(
-                                                                    padding: const EdgeInsets.only(left: 15,right: 15),
-                                                                    child: Column(
-                                                                      mainAxisAlignment: MainAxisAlignment.start,
-                                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                                      color: notifier
+                                                                          .containercolore,
+                                                                      borderRadius: BorderRadius.only(
+                                                                          topRight: Radius.circular(
+                                                                              15),
+                                                                          topLeft:
+                                                                              Radius.circular(15))),
+                                                                  child:
+                                                                      Padding(
+                                                                    padding: const EdgeInsets
+                                                                        .only(
+                                                                        left:
+                                                                            15,
+                                                                        right:
+                                                                            15),
+                                                                    child:
+                                                                        Column(
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .start,
+                                                                      crossAxisAlignment:
+                                                                          CrossAxisAlignment
+                                                                              .start,
                                                                       children: [
-                                                                        const SizedBox(height: 20,),
-                                                                        Text('Awesome'.tr,style: TextStyle(color: notifier.textColor,fontFamily: 'SofiaProBold',fontSize: 20),),
-                                                                        const SizedBox(height: 5,),
-                                                                        Text('We have sent the OTP to ${ccode}${forgotmobile.text}'.tr,style:  TextStyle(color: notifier.textColor,fontFamily: "SofiaProBold"),),
-                                                                        const SizedBox(height: 20,),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
+                                                                        Text(
+                                                                          'Awesome'
+                                                                              .tr,
+                                                                          style: TextStyle(
+                                                                              color: notifier.textColor,
+                                                                              fontFamily: 'SofiaProBold',
+                                                                              fontSize: 20),
+                                                                        ),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              5,
+                                                                        ),
+                                                                        Text(
+                                                                          'We have sent the OTP to ${ccode}${forgotmobile.text}'
+                                                                              .tr,
+                                                                          style: TextStyle(
+                                                                              color: notifier.textColor,
+                                                                              fontFamily: "SofiaProBold"),
+                                                                        ),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
                                                                         Center(
-                                                                          child: OTPTextField(
-                                                                            otpFieldStyle: OtpFieldStyle(
+                                                                          child:
+                                                                              OTPTextField(
+                                                                            otpFieldStyle:
+                                                                                OtpFieldStyle(
                                                                               enabledBorderColor: Colors.grey.withOpacity(0.4),
                                                                             ),
-                                                                            controller: otpController,
-                                                                            length: 6,
-                                                                            width: MediaQuery.of(context).size.width,
-                                                                            textFieldAlignment: MainAxisAlignment.spaceAround,
-                                                                            fieldWidth: 45,
-                                                                            fieldStyle: FieldStyle.box,
-                                                                            outlineBorderRadius: 5,
-                                                                            contentPadding: const EdgeInsets.all(15),
-                                                                            style:  TextStyle(fontSize: 17,color: notifier.textColor,fontFamily: "SofiaProBold"),
-                                                                            onChanged: (pin) {
+                                                                            controller:
+                                                                                otpController,
+                                                                            length:
+                                                                                6,
+                                                                            width:
+                                                                                MediaQuery.of(context).size.width,
+                                                                            textFieldAlignment:
+                                                                                MainAxisAlignment.spaceAround,
+                                                                            fieldWidth:
+                                                                                45,
+                                                                            fieldStyle:
+                                                                                FieldStyle.box,
+                                                                            outlineBorderRadius:
+                                                                                5,
+                                                                            contentPadding:
+                                                                                const EdgeInsets.all(15),
+                                                                            style: TextStyle(
+                                                                                fontSize: 17,
+                                                                                color: notifier.textColor,
+                                                                                fontFamily: "SofiaProBold"),
+                                                                            onChanged:
+                                                                                (pin) {
                                                                               setState(() {
                                                                                 otpvarableforgot = smscode;
                                                                               });
                                                                               // otpvarable = int.parse(smscode);
                                                                             },
-                                                                            onCompleted: (pin) {
+                                                                            onCompleted:
+                                                                                (pin) {
                                                                               setState(() {
                                                                                 smscode = pin;
                                                                               });
                                                                             },
                                                                           ),
                                                                         ),
-                                                                        const SizedBox(height: 20,),
-                                                                        CommonButton(txt1: 'VERIFY OTP'.tr,containcolore: theamcolore,context: context,onPressed1: () async{
-
-                                                                          if (twilioapiController.twilioApiModel!.otp == otpvarableforgot) {
-                                                                            Get.bottomSheet(Container(
-                                                                              height: 250,
-                                                                              decoration: const BoxDecoration(
-                                                                                color: Colors.white,
-                                                                                borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
-                                                                              ),
-                                                                              child: Padding(
-                                                                                padding: const EdgeInsets.only(left: 10,right: 10),
-                                                                                child: Column(
-                                                                                  mainAxisSize: MainAxisSize.min,
-                                                                                  children: <Widget>[
-                                                                                    const SizedBox(height: 15,),
-                                                                                    Text('Create A New Password'.tr,style: const TextStyle(fontSize: 18,fontFamily: "SofiaProBold",color: Colors.black)),
-                                                                                    const SizedBox(height: 15,),
-                                                                                    CommonTextfiled2(txt: 'New Password'.tr,controller: newpasswordController,context: context),
-                                                                                    const SizedBox(height: 15,),
-                                                                                    CommonTextfiled2(txt: 'Confirm Password'.tr,controller: conformpasswordController,context: context),
-                                                                                    const SizedBox(height: 15,),
-                                                                                    CommonButton(containcolore: theamcolore,txt1: 'Confirm'.tr,context: context,onPressed1: () {
-                                                                                      if(newpasswordController.text.compareTo(conformpasswordController.text) == 0){
-                                                                                        forgotController.forgotApi(context: context,phone: forgotmobile.text, password: conformpasswordController.text, ccode: ccodeforgot).then((value) {
-                                                                                          print("++++++$value");
-                                                                                          if(value["ResponseCode"] == "200"){
-                                                                                            Get.back();
-                                                                                            Fluttertoast.showToast(
-                                                                                              msg: value["message"],
-                                                                                            );
-                                                                                          }else{
-
-                                                                                            Fluttertoast.showToast(
-                                                                                              msg: value["message"],
-                                                                                            );
-
-                                                                                          }
-                                                                                        });
-                                                                                      }else{
-
-                                                                                        Fluttertoast.showToast(
-                                                                                          msg: "Please enter current password".tr,
-                                                                                        );
-                                                                                      }
-                                                                                    }),
-                                                                                  ],
-                                                                                ),
-                                                                              ),
-                                                                            ));
-                                                                          } else {
-                                                                            Fluttertoast.showToast(msg: "Incorrect OTP. Please try again.".tr);
-                                                                          }
-
-
-                                                                        }),
-                                                                        const SizedBox(height: 20,),
-
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
+                                                                        CommonButton(
+                                                                            txt1: 'VERIFY OTP'
+                                                                                .tr,
+                                                                            containcolore:
+                                                                                theamcolore,
+                                                                            context:
+                                                                                context,
+                                                                            onPressed1:
+                                                                                () async {
+                                                                              if (twilioapiController.twilioApiModel!.otp == otpvarableforgot) {
+                                                                                Get.bottomSheet(Container(
+                                                                                  height: 250,
+                                                                                  decoration: const BoxDecoration(
+                                                                                    color: Colors.white,
+                                                                                    borderRadius: BorderRadius.only(topRight: Radius.circular(15), topLeft: Radius.circular(15)),
+                                                                                  ),
+                                                                                  child: Padding(
+                                                                                    padding: const EdgeInsets.only(left: 10, right: 10),
+                                                                                    child: Column(
+                                                                                      mainAxisSize: MainAxisSize.min,
+                                                                                      children: <Widget>[
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        Text('Create A New Password'.tr, style: const TextStyle(fontSize: 18, fontFamily: "SofiaProBold", color: Colors.black)),
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        CommonTextfiled2(txt: 'New Password'.tr, controller: newpasswordController, context: context),
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        CommonTextfiled2(txt: 'Confirm Password'.tr, controller: conformpasswordController, context: context),
+                                                                                        const SizedBox(
+                                                                                          height: 15,
+                                                                                        ),
+                                                                                        CommonButton(
+                                                                                            containcolore: theamcolore,
+                                                                                            txt1: 'Confirm'.tr,
+                                                                                            context: context,
+                                                                                            onPressed1: () {
+                                                                                              if (newpasswordController.text.compareTo(conformpasswordController.text) == 0) {
+                                                                                                forgotController.forgotApi(context: context, phone: forgotmobile.text, password: conformpasswordController.text, ccode: ccodeforgot).then((value) {
+                                                                                                  print("++++++$value");
+                                                                                                  if (value["ResponseCode"] == "200") {
+                                                                                                    Get.back();
+                                                                                                    Fluttertoast.showToast(
+                                                                                                      msg: value["message"],
+                                                                                                    );
+                                                                                                  } else {
+                                                                                                    Fluttertoast.showToast(
+                                                                                                      msg: value["message"],
+                                                                                                    );
+                                                                                                  }
+                                                                                                });
+                                                                                              } else {
+                                                                                                Fluttertoast.showToast(
+                                                                                                  msg: "Please enter current password".tr,
+                                                                                                );
+                                                                                              }
+                                                                                            }),
+                                                                                      ],
+                                                                                    ),
+                                                                                  ),
+                                                                                ));
+                                                                              } else {
+                                                                                Fluttertoast.showToast(msg: "Incorrect OTP. Please try again.".tr);
+                                                                              }
+                                                                            }),
+                                                                        const SizedBox(
+                                                                          height:
+                                                                              20,
+                                                                        ),
                                                                       ],
                                                                     ),
                                                                   ),
-                                                                )
+                                                                ));
+                                                              },
                                                             );
-                                                          },);
-
-                                                        }else if (smstypeApiController.smaApiModel!.message == "No Auth") {
-
-
-                                                          Get.bottomSheet(Container(
-                                                            height: 250,
-                                                            decoration: const BoxDecoration(
-                                                              color: Colors.white,
-                                                              borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
-                                                            ),
-                                                            child: Padding(
-                                                              padding: const EdgeInsets.only(left: 10,right: 10),
-                                                              child: Column(
-                                                                mainAxisSize: MainAxisSize.min,
-                                                                children: <Widget>[
-                                                                  const SizedBox(height: 15,),
-                                                                  Text('Create A New Password'.tr,style: const TextStyle(fontSize: 18,fontFamily: "SofiaProBold",color: Colors.black)),
-                                                                  const SizedBox(height: 15,),
-                                                                  CommonTextfiled2(txt: 'New Password'.tr,controller: newpasswordController,context: context),
-                                                                  const SizedBox(height: 15,),
-                                                                  CommonTextfiled2(txt: 'Confirm Password'.tr,controller: conformpasswordController,context: context),
-                                                                  const SizedBox(height: 15,),
-                                                                  CommonButton(containcolore: theamcolore,txt1: 'Confirm'.tr,context: context,onPressed1: () {
-                                                                    if(newpasswordController.text.compareTo(conformpasswordController.text) == 0){
-                                                                      forgotController.forgotApi(context: context,phone: forgotmobile.text, password: conformpasswordController.text, ccode: ccodeforgot).then((value) {
-                                                                        print("++++++$value");
-                                                                        if(value["ResponseCode"] == 200){
-                                                                          Get.back();
-                                                                          Fluttertoast.showToast(
-                                                                            msg: value["message"],
-                                                                          );
-                                                                        }else{
-
-                                                                          Fluttertoast.showToast(
-                                                                            msg: value["message"],
-                                                                          );
-
-                                                                        }
-                                                                      });
-                                                                    }else{
-
-                                                                      Fluttertoast.showToast(
-                                                                        msg: "Please enter current password".tr,
-                                                                      );
-                                                                    }
-                                                                  }),
-                                                                ],
+                                                          } else if (smstypeApiController
+                                                                  .smaApiModel!
+                                                                  .message ==
+                                                              "No Auth") {
+                                                            Get.bottomSheet(
+                                                                Container(
+                                                              height: 250,
+                                                              decoration:
+                                                                  const BoxDecoration(
+                                                                color: Colors
+                                                                    .white,
+                                                                borderRadius: BorderRadius.only(
+                                                                    topRight: Radius
+                                                                        .circular(
+                                                                            15),
+                                                                    topLeft: Radius
+                                                                        .circular(
+                                                                            15)),
                                                               ),
-                                                            ),
-                                                          ));
-
+                                                              child: Padding(
+                                                                padding:
+                                                                    const EdgeInsets
+                                                                        .only(
+                                                                        left:
+                                                                            10,
+                                                                        right:
+                                                                            10),
+                                                                child: Column(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .min,
+                                                                  children: <Widget>[
+                                                                    const SizedBox(
+                                                                      height:
+                                                                          15,
+                                                                    ),
+                                                                    Text(
+                                                                        'Create A New Password'
+                                                                            .tr,
+                                                                        style: const TextStyle(
+                                                                            fontSize:
+                                                                                18,
+                                                                            fontFamily:
+                                                                                "SofiaProBold",
+                                                                            color:
+                                                                                Colors.black)),
+                                                                    const SizedBox(
+                                                                      height:
+                                                                          15,
+                                                                    ),
+                                                                    CommonTextfiled2(
+                                                                        txt: 'New Password'
+                                                                            .tr,
+                                                                        controller:
+                                                                            newpasswordController,
+                                                                        context:
+                                                                            context),
+                                                                    const SizedBox(
+                                                                      height:
+                                                                          15,
+                                                                    ),
+                                                                    CommonTextfiled2(
+                                                                        txt: 'Confirm Password'
+                                                                            .tr,
+                                                                        controller:
+                                                                            conformpasswordController,
+                                                                        context:
+                                                                            context),
+                                                                    const SizedBox(
+                                                                      height:
+                                                                          15,
+                                                                    ),
+                                                                    CommonButton(
+                                                                        containcolore:
+                                                                            theamcolore,
+                                                                        txt1: 'Confirm'
+                                                                            .tr,
+                                                                        context:
+                                                                            context,
+                                                                        onPressed1:
+                                                                            () {
+                                                                          if (newpasswordController.text.compareTo(conformpasswordController.text) ==
+                                                                              0) {
+                                                                            forgotController.forgotApi(context: context, phone: forgotmobile.text, password: conformpasswordController.text, ccode: ccodeforgot).then((value) {
+                                                                              print("++++++$value");
+                                                                              if (value["ResponseCode"] == 200) {
+                                                                                Get.back();
+                                                                                Fluttertoast.showToast(
+                                                                                  msg: value["message"],
+                                                                                );
+                                                                              } else {
+                                                                                Fluttertoast.showToast(
+                                                                                  msg: value["message"],
+                                                                                );
+                                                                              }
+                                                                            });
+                                                                          } else {
+                                                                            Fluttertoast.showToast(
+                                                                              msg: "Please enter current password".tr,
+                                                                            );
+                                                                          }
+                                                                        }),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ));
+                                                          } else {
+                                                            Fluttertoast.showToast(
+                                                                msg:
+                                                                    "No Service"
+                                                                        .tr);
+                                                          }
+                                                        } else {
+                                                          Fluttertoast
+                                                              .showToast(
+                                                            msg:
+                                                                "${value['message']}",
+                                                          );
                                                         }
-                                                        else {
-                                                          Fluttertoast.showToast(msg: "No Service".tr);
-                                                        }
-                                                      }
-                                                      else{
-                                                        Fluttertoast.showToast(msg: "${value['message']}",);
-                                                      }
-
-                                                    },);
-
-
+                                                      },
+                                                    );
                                                   }
-
-
-
                                                 }),
-                                                const SizedBox(height: 20,),
-
-                                              ],
+                                            const SizedBox(
+                                              height: 20,
                                             ),
-                                          ),
-                                        )
-                                    );
-
+                                          ],
+                                        ),
+                                      ),
+                                    ));
                                   },
-                                  child:  Center(child: Text('Forgot Password ?'.tr,style: TextStyle(color: notifier.textColor,fontFamily: "SofiaProBold",fontSize: 14)),)),
-
+                                  child: Center(
+                                    child: Text('Forgot Password ?'.tr,
+                                        style: TextStyle(
+                                            color: notifier.textColor,
+                                            fontFamily: "SofiaProBold",
+                                            fontSize: 14)),
+                                  )),
                             ],
                           ),
-                          SizedBox(height: 15,),
-
+                          SizedBox(
+                            height: 15,
+                          ),
                         ],
                       ),
                     ),
                   ),
-
                 ],
               ),
             ),
           ),
-          islogincontroller == true ? BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: Container(
-                height: Get.height,
-                width: Get.width,
-                alignment: Alignment.center,
-                child: Center(child: CircularProgressIndicator(color: theamcolore),)),
-          ) : SizedBox()
+          islogincontroller == true
+              ? BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                  child: Container(
+                      height: Get.height,
+                      width: Get.width,
+                      alignment: Alignment.center,
+                      child: Center(
+                        child: CircularProgressIndicator(color: theamcolore),
+                      )),
+                )
+              : SizedBox()
           // islogincontroller == false ? Center(child: CircularProgressIndicator(color: Colors.grey),) : SizedBox()
         ],
       ),
     );
   }
 }
-
-
-
-
 
 class Slide {
   String image;
@@ -878,8 +1237,6 @@ class Slide {
 
   Slide(this.image, this.heading, this.subtext);
 }
-
-
 
 class provider {
   static String discover = "Milk made modern!".tr;
@@ -899,8 +1256,6 @@ class provider {
   static String next = "Next".tr;
 }
 
-
-
 const double _kCurveHeight = 35;
 
 class ShapesPainter extends CustomPainter {
@@ -908,7 +1263,8 @@ class ShapesPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final p = Path();
     p.lineTo(0, size.height - _kCurveHeight);
-    p.relativeQuadraticBezierTo(size.width / 2, 2 * _kCurveHeight, size.width, 0);
+    p.relativeQuadraticBezierTo(
+        size.width / 2, 2 * _kCurveHeight, size.width, 0);
     p.lineTo(size.width, 0);
     p.close();
 

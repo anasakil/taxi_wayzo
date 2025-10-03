@@ -25,7 +25,7 @@ class _MyAppState extends State<MyApp> {
         ChangeNotifierProvider(create: (context) => ColorNotifier(),),
       ],
       child: GetMaterialApp(
-        title: "ZippyGo",
+        title: "Wayzo",
         debugShowCheckedModeBanner: false,
         translations: AppTranslations(),
         locale: const Locale('en', 'English'),

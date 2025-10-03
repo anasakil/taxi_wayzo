@@ -105,18 +105,18 @@ class _Splase_ScreenState extends State<Splase_Screen> {
           children: [
             Image.asset(
               "assets/app-logo.png",
-              height: 150,
-              width: 150,
+              // height: 200,
+              // width: 200,
             ),
             // SvgPicture.asset("assets/app-logo.png",height: 150,width: 150),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              'Wayzo'.tr,
-              style: TextStyle(
-                  color: theamcolore, fontSize: 35, fontFamily: 'SofiaProBold'),
-            ),
+            // const SizedBox(
+            //   height: 20,
+            // ),
+            // Text(
+            //   'Wayzo'.tr,
+            //   style: TextStyle(
+            //       color: theamcolore, fontSize: 35, fontFamily: 'SofiaProBold'),
+            // ),
           ],
         ),
       ),
