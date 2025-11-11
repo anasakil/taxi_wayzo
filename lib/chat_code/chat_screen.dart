@@ -223,9 +223,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                           mainAxisSize: MainAxisSize.min,
                                           crossAxisAlignment: chatListApiController.chatListApiModel!.chatList![index1].chat![index].status == 1 ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                                           children: [
-                                            messageController.text != null
-                                                ? Text("${chatListApiController.chatListApiModel!.chatList![index1].chat![index].message}", style: TextStyle(color: chatListApiController.chatListApiModel!.chatList![index1].chat![index].status == 1 ? Colors.white : notifier.textColor, fontSize: 16,),)
-                                                : Text("${chatListApiController.chatListApiModel!.chatList![index1].chat![index].message}",style: const TextStyle(color: Colors.white, fontSize: 16,),),
+                                            Text("${chatListApiController.chatListApiModel!.chatList![index1].chat![index].message}", style: TextStyle(color: chatListApiController.chatListApiModel!.chatList![index1].chat![index].status == 1 ? Colors.white : notifier.textColor, fontSize: 16,),),
                                             const SizedBox(height: 6),
                                             Text(
                                               "${chatListApiController.chatListApiModel!.chatList![index1].chat![index].date}",

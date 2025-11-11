@@ -68,7 +68,7 @@ class _CustomLocationSelectScreenState extends State<CustomLocationSelectScreen>
     });
   }
 
-  Set<Marker> markers = Set();
+  Set<Marker> markers = {};
   late GoogleMapController mapController1;
 
   Future fun() async {

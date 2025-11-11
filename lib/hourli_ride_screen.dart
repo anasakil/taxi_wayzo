@@ -36,7 +36,7 @@ class _HourliRideScreenState extends State<HourliRideScreen> {
                     },
                     child: const Image(image: AssetImage("assets/arrow-left.png"),height: 25,)),
                 const SizedBox(height: 20,),
-                Text("How much time do you need?".tr,style: TextStyle(fontSize: 30),),
+                Text("How much time do you need?".tr,style: const TextStyle(fontSize: 30),),
                 const SizedBox(height: 60,),
                 Padding(
                   padding: const EdgeInsets.only(left: 20,right: 20),
@@ -95,7 +95,7 @@ class _HourliRideScreenState extends State<HourliRideScreen> {
                         color: theamcolore,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Center(child: Text("Leave now".tr,style: TextStyle(color: Colors.white),),)
+                      child: Center(child: Text("Leave now".tr,style: const TextStyle(color: Colors.white),),)
                       ,
                     ),
                     Container(
@@ -154,7 +154,7 @@ class _HourliRideScreenState extends State<HourliRideScreen> {
                                   children: [
                                     const SizedBox(width: 10,),
                                     const Spacer(),
-                                    Text("Departure date".tr,style: TextStyle(color: Colors.black,fontSize: 20),),
+                                    Text("Departure date".tr,style: const TextStyle(color: Colors.black,fontSize: 20),),
                                     const Spacer(),
                                     InkWell(
                                         onTap: () {
@@ -203,7 +203,7 @@ class _HourliRideScreenState extends State<HourliRideScreen> {
                                                       },
                                                       child: const Image(image: AssetImage("assets/arrow-left.png"),height: 25,)),
                                                   const Spacer(),
-                                                  Text("Departure time".tr,style: TextStyle(color: Colors.black,fontSize: 20),),
+                                                  Text("Departure time".tr,style: const TextStyle(color: Colors.black,fontSize: 20),),
                                                   const Spacer(),
                                                   InkWell(
                                                       onTap: () {
@@ -249,7 +249,7 @@ class _HourliRideScreenState extends State<HourliRideScreen> {
                     },
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text("Date and Time".tr,style: TextStyle(color: Colors.grey),),
+                      title: Text("Date and Time".tr,style: const TextStyle(color: Colors.grey),),
                       subtitle: Padding(
                         padding: const EdgeInsets.only(top: 4.0),
                         child: Text("${date.month}-${date.day}-${date.year} - ${time.hour}:${time.minute}",style: const TextStyle(fontSize: 18,color: Colors.black),),
@@ -273,9 +273,9 @@ class _HourliRideScreenState extends State<HourliRideScreen> {
                 children: [
                    Row(
                     children: [
-                      Text("Starting at".tr,style: TextStyle(fontSize: 22,color: Colors.black),),
-                      Spacer(),
-                      Column(
+                      Text("Starting at".tr,style: const TextStyle(fontSize: 22,color: Colors.black),),
+                      const Spacer(),
+                      const Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text("\$240.30",style: TextStyle(fontSize: 18),),

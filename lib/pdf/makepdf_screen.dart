@@ -206,7 +206,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                              Text("Ride Fair :",style: const TextStyle(fontSize: 18),),
                              Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.price}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.price}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                          SizedBox(height: 10,),
@@ -214,7 +214,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                              Text("Promo :",style: const TextStyle(fontSize: 18),),
                              Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.couponAmount}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.couponAmount}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                          SizedBox(height: 10,),
@@ -222,7 +222,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                              Text("PlatformFee :",style: const TextStyle(fontSize: 18),),
                              Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.platformFee}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.platformFee}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                         SizedBox(height: 10,),
@@ -230,7 +230,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                              Text("Weather Price :",style: const TextStyle(fontSize: 18),),
                              Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.weatherPrice}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.weatherPrice}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                          SizedBox(height: 10,),
@@ -238,7 +238,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                             Text("Additional Time Charge (${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.addiTime} mint) :",style: const TextStyle(fontSize: 18),),
                             Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.addiTimePrice}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.addiTimePrice}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                          SizedBox(height: 10,),
@@ -248,7 +248,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                             Text("Wallet",style: const TextStyle(fontSize: 18),),
                             Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.walletPrice}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.walletPrice}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                         SizedBox(height: 10,),
@@ -259,7 +259,7 @@ Future<Uint8List> makePdf() async {
                                 :
                             Text("Payment pay (${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.pName})",style: const TextStyle(fontSize: 18),),
                              Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.paidAmount}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.paidAmount}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
 
@@ -268,7 +268,7 @@ Future<Uint8List> makePdf() async {
                           children: [
                              Text("Total :",style: const TextStyle(fontSize: 18),),
                              Spacer(),
-                            Text("${globalcurrency}${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.finalPrice}",style: const TextStyle(fontSize: 18),),
+                            Text("$globalcurrency${myRideDetailApiController.myRideDetailApiModel!.reuqestList!.finalPrice}",style: const TextStyle(fontSize: 18),),
                           ],
                         ),
                       ],

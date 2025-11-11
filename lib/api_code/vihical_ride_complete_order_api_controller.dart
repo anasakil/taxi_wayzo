@@ -18,7 +18,7 @@ class VihicalRideCompleteOrderApiController extends GetxController implements Ge
 
   Future vihicalridecomplete({required String payment_id,required String payment_img,required String uid, required String d_id, required String request_id, required String wallet,context}) async {
 
-    print("vvvpayment_imgvvv:-- ${payment_img}");
+    print("vvvpayment_imgvvv:-- $payment_img");
 
     if(orederloader){
       return;
@@ -84,15 +84,15 @@ class VihicalRideCompleteOrderApiController extends GetxController implements Ge
 
         print("++hahaha++:- (${pickupcontroller.text})");
         print("++hahaha++:- (${dropcontroller.text})");
-        print("++hahaha++:- (${latitudepick})");
-        print("++hahaha++:- (${longitudepick})");
-        print("++hahaha++:- (${latitudedrop})");
-        print("++hahaha++:- (${longitudedrop})");
-        print("++hahaha++:- (${picktitle})");
-        print("++hahaha++:- (${picksubtitle})");
-        print("++hahaha++:- (${droptitle})");
-        print("++hahaha++:- (${dropsubtitle})");
-        print("++hahaha++:- (${droptitlelist})");
+        print("++hahaha++:- ($latitudepick)");
+        print("++hahaha++:- ($longitudepick)");
+        print("++hahaha++:- ($latitudedrop)");
+        print("++hahaha++:- ($longitudedrop)");
+        print("++hahaha++:- ($picktitle)");
+        print("++hahaha++:- ($picksubtitle)");
+        print("++hahaha++:- ($droptitle)");
+        print("++hahaha++:- ($dropsubtitle)");
+        print("++hahaha++:- ($droptitlelist)");
 
 
         Fluttertoast.showToast(msg: responsnessaj["message"],);

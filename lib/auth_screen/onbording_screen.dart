@@ -39,6 +39,7 @@ class OnbordingScreen extends StatefulWidget {
 }
 
 class _OnbordingScreenState extends State<OnbordingScreen> {
+  @override
   void initState() {
     super.initState();
     // camerapermission();
@@ -94,10 +95,11 @@ class _OnbordingScreenState extends State<OnbordingScreen> {
         const Row(mainAxisAlignment: MainAxisAlignment.center, children: []);
     for (int i = 0; i < _slides.length; i++) {
       row.children.add(_buildPageIndicatorItem(i));
-      if (i != _slides.length - 1)
+      if (i != _slides.length - 1) {
         row.children.add(SizedBox(
           width: 10,
         ));
+      }
     }
     return row;
   }

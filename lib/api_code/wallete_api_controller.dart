@@ -53,18 +53,18 @@ class WalletApiController extends GetxController implements GetxService {
           builder: (BuildContext context) {
             return Container(
               height: 330,
-              decoration:  BoxDecoration(
+              decoration:  const BoxDecoration(
                   color: Colors.white,
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(15),topRight: Radius.circular(15))
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(15),topRight: Radius.circular(15))
               ),
               child: Column(
                 children: [
                   const SizedBox(height: 20,),
                   const CircleAvatar(radius: 35,backgroundColor: Color(0xff7D2AFF),child: Center(child: Icon(Icons.check,color: Colors.white,)),),
                   const SizedBox(height: 20,),
-                  Text('Top up $currencybol${walletController.text}.00',style:  TextStyle(fontSize: 30,fontWeight: FontWeight.bold,color: Colors.black),),
+                  Text('Top up $currencybol${walletController.text}.00',style:  const TextStyle(fontSize: 30,fontWeight: FontWeight.bold,color: Colors.black),),
                   const SizedBox(height: 5,),
-                  Text('Successfuly',style:  TextStyle(fontSize: 30,fontWeight: FontWeight.bold,color: Colors.black),),
+                  const Text('Successfuly',style:  TextStyle(fontSize: 30,fontWeight: FontWeight.bold,color: Colors.black),),
                   const SizedBox(height: 28,),
                   Text('$currencybol${walletController.text} has been added to your wallet',style: const TextStyle(fontSize: 15,fontWeight: FontWeight.bold,color: Colors.grey),),
                   const SizedBox(height: 28,),
@@ -74,18 +74,18 @@ class WalletApiController extends GetxController implements GetxService {
                       children: [
                         Expanded(
                           child: ElevatedButton(
-                            style: const ButtonStyle(fixedSize: MaterialStatePropertyAll(Size(0, 50)),backgroundColor: MaterialStatePropertyAll(Colors.white),side: MaterialStatePropertyAll(BorderSide(color: Colors.black)),shape: MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))),
+                            style: const ButtonStyle(fixedSize: WidgetStatePropertyAll(Size(0, 50)),backgroundColor: WidgetStatePropertyAll(Colors.white),side: WidgetStatePropertyAll(BorderSide(color: Colors.black)),shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))),
                             onPressed: () {
                               Get.back();
                               // Get.back();
                             },
-                            child:  Text('Done For Now',style:  TextStyle(color: Colors.black)),
+                            child:  const Text('Done For Now',style:  TextStyle(color: Colors.black)),
                           ),
                         ),
                         const SizedBox(width: 10,),
                         Expanded(
                           child: ElevatedButton(
-                            style: const ButtonStyle(fixedSize: MaterialStatePropertyAll(Size(0, 50)),backgroundColor: MaterialStatePropertyAll(Colors.black),side: MaterialStatePropertyAll(BorderSide(color: Colors.black)),shape: MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))),
+                            style: const ButtonStyle(fixedSize: WidgetStatePropertyAll(Size(0, 50)),backgroundColor: WidgetStatePropertyAll(Colors.black),side: WidgetStatePropertyAll(BorderSide(color: Colors.black)),shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))),
                             onPressed: () {
                               Get.back();
                               // Get.back();

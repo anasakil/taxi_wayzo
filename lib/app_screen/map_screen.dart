@@ -29,6 +29,7 @@ import 'package:zippygo/app_screen/pickup_drop_point.dart';
 import 'package:zippygo/app_screen/profile_screen.dart';
 import 'package:zippygo/app_screen/refer_and_earn.dart';
 import 'package:zippygo/app_screen/top_up_screen.dart';
+import 'package:zippygo/app_screen/details_screen.dart';
 import 'dart:ui' as ui;
 import 'package:zippygo/common_code/colore_screen.dart';
 import 'package:zippygo/common_code/common_button.dart';
@@ -610,6 +611,25 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                       itemBuilder: (context, index) {
                                         return InkWell(
                                           onTap: () {
+                                            // Check if the selected category is "Outstation"
+                                            String categoryName = homeApiController
+                                                .homeapimodel!
+                                                .categoryList![index]
+                                                .name
+                                                .toString()
+                                                .toLowerCase();
+                                            
+                                            if (categoryName == "outstation") {
+                                              // Navigate to City to City screen
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) => const DetailsScreen(),
+                                                ),
+                                              );
+                                              return;
+                                            }
+                                            
                                             setState(() {
                                               select1 = index;
                                               // dropcontroller.clear();
@@ -1084,10 +1104,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                     ),
                                   ),
                                 ),
-                                textfieldlist.length > 0
+                                textfieldlist.isNotEmpty
                                     ? const SizedBox(height: 0)
                                     : const SizedBox(height: 10),
-                                textfieldlist.length > 0
+                                textfieldlist.isNotEmpty
                                     ? InkWell(
                                         onTap: () {
                                           // _navigateAndRefresh();
@@ -1321,7 +1341,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                                               fontSize: 16),
                                                         )
                                                       : Text(
-                                                          "${currencyy ?? globalcurrency} ${dropprice == null ? "" : dropprice}",
+                                                          "${currencyy ?? globalcurrency} ${dropprice ?? ""}",
                                                           style: TextStyle(
                                                               color: notifier
                                                                   .textColor,
@@ -2880,7 +2900,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     //   }
     // }
 
-    Future<BitmapDescriptor> _loadIcon(String url,
+    Future<BitmapDescriptor> loadIcon(String url,
         {int targetWidth = 30, int targetHeight = 50}) async {
       try {
         if (url.isEmpty || url.contains("undefined")) {
@@ -2911,8 +2931,8 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     }
 
     // Load all icons
-    final List<BitmapDescriptor> _icons = await Future.wait(
-      _iconPaths.map((path) => _loadIcon(path)),
+    final List<BitmapDescriptor> icons = await Future.wait(
+      _iconPaths.map((path) => loadIcon(path)),
     );
 
     setState(() {
@@ -2930,7 +2950,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
             MarkerId("${homeMapController.homeMapApiModel!.list![i].id}");
         Marker marker = Marker(
           markerId: markerId,
-          icon: _icons[i],
+          icon: icons[i],
           position: LatLng(
               double.parse(homeMapController.homeMapApiModel!.list![i].latitude
                   .toString()),
@@ -2944,7 +2964,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   }
 
   void _addMarkers2() async {
-    Future<BitmapDescriptor> _loadIcon(String url) async {
+    Future<BitmapDescriptor> loadIcon(String url) async {
       try {
         if (url.isEmpty || url.contains("undefined")) {
           // Fallback to a default icon if the URL is invalid
@@ -2974,8 +2994,8 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     }
 
     // Load all icons
-    final List<BitmapDescriptor> _icons = await Future.wait(
-      _iconPathsbiddingon.map((path) => _loadIcon(path)),
+    final List<BitmapDescriptor> icons = await Future.wait(
+      _iconPathsbiddingon.map((path) => loadIcon(path)),
     );
 
     setState(() {
@@ -3009,7 +3029,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                   .toString()),
               double.parse(homeMapController.homeMapApiModel!.list![i].longitude
                   .toString())),
-          icon: _icons[i],
+          icon: icons[i],
         );
         markers11[markerId] = marker; // Add marker to the map
       }

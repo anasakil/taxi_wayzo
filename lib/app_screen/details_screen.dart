@@ -8,7 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zippygo/app_screen/map_screen.dart';
 import 'package:zippygo/app_screen/pickup_drop_point.dart';
+import 'package:zippygo/app_screen/home_screen.dart';
 import 'package:zippygo/common_code/colore_screen.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../common_code/common_button.dart';
 
@@ -108,7 +110,40 @@ class _DetailsScreenState extends State<DetailsScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Padding(
         padding: const EdgeInsets.all(10),
-        child: CommonButton(containcolore: theamcolore, onPressed1: () {},context: context,txt1: "Find a driver".tr),
+        child: CommonButton(containcolore: theamcolore, onPressed1: () {
+          // Check if both pickup and drop locations are selected
+          if (pickupcontroller.text.isEmpty || dropcontroller.text.isEmpty) {
+            Fluttertoast.showToast(
+              msg: "Please select both pickup and drop locations".tr,
+              toastLength: Toast.LENGTH_SHORT,
+            );
+            return;
+          }
+          
+          // Check if coordinates are valid
+          if (latitudepick == 0.00 || longitudepick == 0.00 || 
+              latitudedrop == 0.00 || longitudedrop == 0.00) {
+            Fluttertoast.showToast(
+              msg: "Please select valid locations".tr,
+              toastLength: Toast.LENGTH_SHORT,
+            );
+            return;
+          }
+          
+          // Navigate to HomeScreen with the selected locations
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => HomeScreen(
+                latpic: latitudepick,
+                longpic: longitudepick,
+                latdrop: latitudedrop,
+                longdrop: longitudedrop,
+                destinationlat: destinationlat,
+              ),
+            ),
+          );
+        },context: context,txt1: "Find a driver".tr),
       ),
       appBar: AppBar(
         backgroundColor: Colors.white,
@@ -188,7 +223,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
                       ),
                       context: context, builder: (context) {
-                      return Container(
+                      return SizedBox(
                         height: 750,
                         // color: Colors.red,
                         child: const Column(
@@ -225,7 +260,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         borderRadius: BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
                       ),
                       context: context, builder: (context) {
-                      return Container(
+                      return SizedBox(
                         height: 750,
                         // color: Colors.red,
                         child: const Column(
@@ -672,7 +707,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 int passengervalue = 1;
 
 class counterpaggentbottomshhet extends StatefulWidget {
-   counterpaggentbottomshhet({super.key});
+   const counterpaggentbottomshhet({super.key});
 
   @override
   State<counterpaggentbottomshhet> createState() => _counterpaggentbottomshhetState();
