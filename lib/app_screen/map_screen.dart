@@ -612,24 +612,24 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                         return InkWell(
                                           onTap: () {
                                             // Check if the selected category is "Outstation"
-                                            String categoryName = homeApiController
-                                                .homeapimodel!
-                                                .categoryList![index]
-                                                .name
-                                                .toString()
-                                                .toLowerCase();
-                                            
+                                            String categoryName =
+                                                homeApiController.homeapimodel!
+                                                    .categoryList![index].name
+                                                    .toString()
+                                                    .toLowerCase();
+
                                             if (categoryName == "outstation") {
                                               // Navigate to City to City screen
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
-                                                  builder: (context) => const DetailsScreen(),
+                                                  builder: (context) =>
+                                                      const DetailsScreen(),
                                                 ),
                                               );
                                               return;
                                             }
-                                            
+
                                             setState(() {
                                               select1 = index;
                                               // dropcontroller.clear();

@@ -148,9 +148,14 @@ class _DetailsScreenState extends State<DetailsScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: const Padding(
-          padding: EdgeInsets.all(15),
-          child: Image(image: AssetImage("assets/menu.png"),height: 20,),
+        leading: InkWell(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: const Padding(
+            padding: EdgeInsets.all(15),
+            child: Image(image: AssetImage("assets/arrow-left.png"),height: 20,),
+          ),
         ),
         centerTitle: true,
         title:  Text("City to city".tr,style: TextStyle(color: Colors.black),),
