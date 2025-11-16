@@ -16,7 +16,9 @@ import '../common_code/common_button.dart';
 
 class DetailsScreen extends StatefulWidget {
   final String? mode; // "outstation" or "freight" (for hourly renting/package)
-  const DetailsScreen({super.key, this.mode});
+  final String? mid; // Category ID
+  final String? mrole; // Category role
+  const DetailsScreen({super.key, this.mode, this.mid, this.mrole});
 
   @override
   State<DetailsScreen> createState() => _DetailsScreenState();
@@ -142,6 +144,8 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 latdrop: latitudedrop,
                 longdrop: longitudedrop,
                 destinationlat: destinationlat,
+                mid: widget.mid ?? "",
+                mrole: widget.mrole ?? "",
               ),
             ),
           );

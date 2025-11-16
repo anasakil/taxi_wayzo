@@ -65,8 +65,10 @@ class HomeScreen extends StatefulWidget {
   final double latdrop;
   final double longdrop;
   final List<PointLatLng>  destinationlat;
+  final String? mid; // Category ID
+  final String? mrole; // Category role
 
-  const HomeScreen({super.key, required this.latpic, required this.longpic, required this.latdrop, required this.longdrop, required this.destinationlat});
+  const HomeScreen({super.key, required this.latpic, required this.longpic, required this.latdrop, required this.longdrop, required this.destinationlat, this.mid, this.mrole});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -341,7 +343,7 @@ class _HomeScreenState extends State<HomeScreen> {
   var decodeUid;
   // late IO.Socket socket;
   var currencyy;
-  socketConnect() async {
+  Future<void> socketConnect() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     var uid = preferences.getString("userLogin");
     var currency = preferences.getString("currenci");
@@ -534,6 +536,26 @@ class _HomeScreenState extends State<HomeScreen> {
     print("()()()()() :---  $droptitle");
     print("()()()()() :---  $dropsubtitle");
     print("()()()()() :---  $droptitlelist");
+    
+    // Call modualcalculateApi after useridgloable is set
+    socketConnect().then((_) {
+      // Call modualcalculateApi if mid and mrole are provided
+      if (widget.mid != null && widget.mid!.isNotEmpty && widget.mrole != null && widget.mrole!.isNotEmpty) {
+        Modual_CalculateController modual_calculateController = Get.put(Modual_CalculateController());
+        modual_calculateController.modualcalculateApi(
+          context: context,
+          uid: useridgloable.toString(),
+          mid: widget.mid!,
+          mrole: widget.mrole!,
+          pickup_lat_lon: "${latitudepick},${longitudepick}",
+          drop_lat_lon: "${latitudedrop},${longitudedrop}",
+          drop_lat_lon_list: onlypass,
+        ).then((value) {
+          setState(() {});
+        });
+      }
+    });
+    
     setState(() {
     });
 

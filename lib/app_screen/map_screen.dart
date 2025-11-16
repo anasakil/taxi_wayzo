@@ -619,12 +619,23 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                                     .toLowerCase();
 
                                             if (categoryName == "outstation") {
+                                              // Save mid and mrole before navigating
+                                              mid = homeApiController
+                                                  .homeapimodel!
+                                                  .categoryList![index]
+                                                  .id
+                                                  .toString();
+                                              mroal = homeApiController
+                                                  .homeapimodel!
+                                                  .categoryList![index]
+                                                  .role
+                                                  .toString();
                                               // Navigate to City to City screen
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) =>
-                                                      const DetailsScreen(mode: "outstation"),
+                                                      DetailsScreen(mode: "outstation", mid: mid, mrole: mroal),
                                                 ),
                                               );
                                               return;
@@ -634,12 +645,23 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                             if (categoryName == "hourly renting" || categoryName == "package" || 
                                                 categoryName == "hourly rental" || categoryName.contains("hourly") || 
                                                 categoryName.contains("package")) {
+                                              // Save mid and mrole before navigating
+                                              mid = homeApiController
+                                                  .homeapimodel!
+                                                  .categoryList![index]
+                                                  .id
+                                                  .toString();
+                                              mroal = homeApiController
+                                                  .homeapimodel!
+                                                  .categoryList![index]
+                                                  .role
+                                                  .toString();
                                               // Navigate to Freight screen
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) =>
-                                                      const DetailsScreen(mode: "freight"),
+                                                      DetailsScreen(mode: "freight", mid: mid, mrole: mroal),
                                                 ),
                                               );
                                               return;
