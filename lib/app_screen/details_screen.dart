@@ -15,7 +15,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../common_code/common_button.dart';
 
 class DetailsScreen extends StatefulWidget {
-  const DetailsScreen({super.key});
+  final String? mode; // "outstation" or "freight" (for hourly renting/package)
+  const DetailsScreen({super.key, this.mode});
 
   @override
   State<DetailsScreen> createState() => _DetailsScreenState();
@@ -92,6 +93,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
   TextEditingController amountcontroller = TextEditingController();
   String mainAmount = "";
+  String descriptiontext = "";
   double _currentSliderValue = 0;
   bool light = true;
 
@@ -158,7 +160,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
           ),
         ),
         centerTitle: true,
-        title:  Text("City to city".tr,style: TextStyle(color: Colors.black),),
+        title:  Text(widget.mode == "freight" ? "Freight".tr : "City to city".tr,style: TextStyle(color: Colors.black),),
       ),
       body: StatefulBuilder(builder: (context, setState) {
         return Padding(
@@ -167,58 +169,61 @@ class _DetailsScreenState extends State<DetailsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 10,right: 10),
-                  child: SizedBox(
-                    height: 90,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      clipBehavior: Clip.none,
-                      itemCount: gridetext.length,
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) {
-                        return InkWell(
-                          onTap: () {
-                            setState(() {
-                              select1 = index;
-                            });
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Container(
-                              height: 50,
-                              // width: 100,
-                              decoration: BoxDecoration(
-                                color: select1 == index ? theamcolore.withOpacity(0.08) : Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Column(
-                                  crossAxisAlignment: select1 == index ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        Image(image: AssetImage("${grideimage[index]}"),height: 40,),
-                                        select1 == index ? const SizedBox(width: 5,) : const SizedBox(),
-                                        select1 == index ? Image(image: const AssetImage("assets/info-circle.png"),height: 25,color: theamcolore,) : const SizedBox(),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 10,),
-                                    Text("${gridetext[index]}"),
-                                  ],
+                // Show vehicle type section only for outstation mode
+                if (widget.mode != "freight") ...[
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10,right: 10),
+                    child: SizedBox(
+                      height: 90,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        clipBehavior: Clip.none,
+                        itemCount: gridetext.length,
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (context, index) {
+                          return InkWell(
+                            onTap: () {
+                              setState(() {
+                                select1 = index;
+                              });
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Container(
+                                height: 50,
+                                // width: 100,
+                                decoration: BoxDecoration(
+                                  color: select1 == index ? theamcolore.withOpacity(0.08) : Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    crossAxisAlignment: select1 == index ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                                    children: [
+                                      Row(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          Image(image: AssetImage("${grideimage[index]}"),height: 40,),
+                                          select1 == index ? const SizedBox(width: 5,) : const SizedBox(),
+                                          select1 == index ? Image(image: const AssetImage("assets/info-circle.png"),height: 25,color: theamcolore,) : const SizedBox(),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 10,),
+                                      Text("${gridetext[index]}"),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        );
-                      },),
+                          );
+                        },),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10,),
+                  const SizedBox(height: 10,),
+                ],
                 InkWell(
                   onTap: () {
                     // _navigateAndRefresh();
@@ -292,58 +297,61 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   ),
                 ),
                 const SizedBox(height: 10,),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10,right: 10),
-                  child: SizedBox(
-                    height: 90,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      clipBehavior: Clip.none,
-                      itemCount: 2,
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) {
-                        return InkWell(
-                          onTap: () {
-                            setState(() {
-                              select2 = index;
-                            });
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Container(
-                              height: 50,
-                              // width: 100,
-                              decoration: BoxDecoration(
-                                color: select2 == index ? theamcolore.withOpacity(0.08) : Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Column(
-                                  crossAxisAlignment: select2 == index ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        Image(image: NetworkImage("${secoundeimage[index]}"),height: 40,),
-                                        select2 == index ? const SizedBox(width: 5,) : const SizedBox(),
-                                        select2 == index ? Image(image: const AssetImage("assets/info-circle.png"),height: 25,color: theamcolore,) : const SizedBox(),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 10,),
-                                    Text("${secoundetext[index]}"),
-                                  ],
+                // Show Private ride/Parcel section only for outstation mode
+                if (widget.mode != "freight") ...[
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10,right: 10),
+                    child: SizedBox(
+                      height: 90,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        clipBehavior: Clip.none,
+                        itemCount: 2,
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (context, index) {
+                          return InkWell(
+                            onTap: () {
+                              setState(() {
+                                select2 = index;
+                              });
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Container(
+                                height: 50,
+                                // width: 100,
+                                decoration: BoxDecoration(
+                                  color: select2 == index ? theamcolore.withOpacity(0.08) : Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    crossAxisAlignment: select2 == index ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                                    children: [
+                                      Row(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          Image(image: NetworkImage("${secoundeimage[index]}"),height: 40,),
+                                          select2 == index ? const SizedBox(width: 5,) : const SizedBox(),
+                                          select2 == index ? Image(image: const AssetImage("assets/info-circle.png"),height: 25,color: theamcolore,) : const SizedBox(),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 10,),
+                                      Text("${secoundetext[index]}"),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        );
-                      },),
+                          );
+                        },),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10,),
+                  const SizedBox(height: 10,),
+                ],
                 Container(
                   padding: const EdgeInsets.only(left: 10,right: 10),
                   decoration: BoxDecoration(
@@ -500,27 +508,45 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   ),
                   child: InkWell(
                     onTap: () {
-                      Get.bottomSheet(
-                          StatefulBuilder(builder: (context, setState) {
-                            return  Container(
-                              height: 200,
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.only(topLeft: Radius.circular(15),topRight: Radius.circular(15)),
-                              ),
-                              child: counterpaggentbottomshhet(),
-                            );
-                          },)
-                      ).then((value) {
-                        setState((){});
-                      },);
+                      // Show description for freight mode, passengers for outstation mode
+                      if (widget.mode == "freight") {
+                        Get.bottomSheet(
+                            StatefulBuilder(builder: (context, setState) {
+                              return  Container(
+                                height: 300,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.only(topLeft: Radius.circular(15),topRight: Radius.circular(15)),
+                                ),
+                                child: descriptionbottomsheet(),
+                              );
+                            },)
+                        ).then((value) {
+                          setState((){});
+                        },);
+                      } else {
+                        Get.bottomSheet(
+                            StatefulBuilder(builder: (context, setState) {
+                              return  Container(
+                                height: 200,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.only(topLeft: Radius.circular(15),topRight: Radius.circular(15)),
+                                ),
+                                child: counterpaggentbottomshhet(),
+                              );
+                            },)
+                        ).then((value) {
+                          setState((){});
+                        },);
+                      }
                     },
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title:  Text("Number of passengers".tr,style: TextStyle(color: Colors.grey)),
+                      title:  Text(widget.mode == "freight" ? "Description".tr : "Number of passengers".tr,style: TextStyle(color: Colors.grey)),
                       subtitle: Padding(
                         padding: const EdgeInsets.only(top: 4.0),
-                        child: Text("$passengervalue",style: const TextStyle(fontSize: 16,color: Colors.black)),
+                        child: Text(widget.mode == "freight" ? (descriptiontext.isEmpty ? "" : descriptiontext) : "$passengervalue",style: const TextStyle(fontSize: 16,color: Colors.black)),
                       ),
                       trailing: const Image(image: AssetImage("assets/angle-right-small.png"),height: 30,),
                     ),
@@ -710,6 +736,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 }
 
 int passengervalue = 1;
+String descriptiontext = "";
 
 class counterpaggentbottomshhet extends StatefulWidget {
    const counterpaggentbottomshhet({super.key});
@@ -780,6 +807,81 @@ class _counterpaggentbottomshhetState extends State<counterpaggentbottomshhet> {
             },context: context,txt1: "Done".tr),
           )
         ],
+      );
+    },);
+  }
+}
+
+class descriptionbottomsheet extends StatefulWidget {
+   const descriptionbottomsheet({super.key});
+
+  @override
+  State<descriptionbottomsheet> createState() => _descriptionbottomsheetState();
+}
+
+class _descriptionbottomsheetState extends State<descriptionbottomsheet> {
+  TextEditingController descriptioncontroller = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    descriptioncontroller.text = descriptiontext;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StatefulBuilder(builder: (context, setState) {
+      return Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 10,),
+            Row(
+              children: [
+                const Spacer(),
+                Text("Description".tr,style: TextStyle(fontSize: 18,color: Colors.black),),
+                const Spacer(),
+                InkWell(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: const Image(image: AssetImage("assets/close.png"),height: 25,)),
+                const SizedBox(width: 10,)
+              ],
+            ),
+            const SizedBox(height: 20,),
+            TextField(
+              controller: descriptioncontroller,
+              maxLines: 5,
+              decoration: InputDecoration(
+                hintText: "Enter description".tr,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: theamcolore),
+                ),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  descriptiontext = value;
+                });
+              },
+            ),
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: CommonButton(containcolore: theamcolore, onPressed1: () {
+                setState((){
+                  descriptiontext = descriptioncontroller.text;
+                  Get.back();
+                });
+              },context: context,txt1: "Done".tr),
+            )
+          ],
+        ),
       );
     },);
   }

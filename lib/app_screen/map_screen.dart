@@ -624,7 +624,22 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                                                 context,
                                                 MaterialPageRoute(
                                                   builder: (context) =>
-                                                      const DetailsScreen(),
+                                                      const DetailsScreen(mode: "outstation"),
+                                                ),
+                                              );
+                                              return;
+                                            }
+                                            
+                                            // Check for hourly renting or package
+                                            if (categoryName == "hourly renting" || categoryName == "package" || 
+                                                categoryName == "hourly rental" || categoryName.contains("hourly") || 
+                                                categoryName.contains("package")) {
+                                              // Navigate to Freight screen
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const DetailsScreen(mode: "freight"),
                                                 ),
                                               );
                                               return;
